@@ -41,7 +41,7 @@ h1{font:italic 600 1.5rem 'Playfair Display',serif;text-align:center;cursor:defa
 .sc{position:relative;width:100%;max-width:300px;height:150px;margin:10px auto;border-radius:10px;overflow:hidden;background:#fff;display:flex;align-items:center;padding:14px;text-align:center;font:italic .95rem 'Playfair Display'}
 .sc canvas{position:absolute;inset:0;touch-action:none;transition:opacity 1s}
 .clk{font:2.2rem 'JetBrains Mono';text-align:center;color:var(--go);margin:14px 0}
-#ascii-heart-container canvas{width:100%;height:auto;display:block}
+#rc{width:100%;height:auto;display:block;border-radius:10px;cursor:pointer}#ascii-heart-container canvas{width:100%;height:auto;display:block}
 .mono{font-family:'JetBrains Mono',monospace;color:var(--cy);font-size:.85rem;white-space:pre-wrap}
 .sp{position:fixed;pointer-events:none;z-index:99;animation:fa 1.4s forwards}@keyframes fa{to{transform:translateY(60vh) rotate(360deg);opacity:0}}
 .orb{width:120px;height:120px;margin:0 auto;position:relative}.orb i{position:absolute;inset:44px;border-radius:50%;background:var(--bl);box-shadow:0 0 0 2px var(--cy)}.orb u{position:absolute;inset:0;animation:rot 6s linear infinite}.orb u::after{content:"";position:absolute;top:0;left:54px;width:12px;height:12px;border-radius:50%;background:var(--cr)}@keyframes rot{to{transform:rotate(360deg)}}
@@ -54,24 +54,27 @@ h1{font:italic 600 1.5rem 'Playfair Display',serif;text-align:center;cursor:defa
 <script>
 /* ===== CONFIGURACIÓN: rellena los [EDITAR] ===== */
 const EDIT={
- menu:["[EDITAR: Pasta cremosa hecha en casa]","[EDITAR: Postre especial casero]","[EDITAR: Desayuno/Brunch completo]"], // Día 6
+ menu:[ // Día 6: [título, descripción]
+  ["Rib Eye a la mantequilla de ajo y romero","Corte jugoso sellado en sartén y bañado en mantequilla infusionada con ajo y romero fresco, acompañado de puré de papa cremoso y espárragos salteados."],
+  ["Filete a la pimienta (Steak au Poivre)","Medallón suave de res con ligera costra de pimienta negra recién molida, bañado en salsa cremosa y servido con papas cambray doradas al horno."],
+  ["Picaña con chimichurri artesanal","Láminas de picaña sellada al término que tú elijas, con chimichurri fresco hecho en casa, pan rústico al ajo y ensalada de arúgula con queso parmesano."]],
  foto:IMGS.d8, // Día 8: ruta o URL de la foto
  notaFoto:"Ojalá pudiera congelar esa risa para siempre. De las mejores fotos que he tomado, porque capturó justo lo que más me gusta de ti.", // Día 8
  hitos:[ // Día 18
-  ["20 de agosto de 2025","El principio de todo","[EDITAR: Cómo se conocieron.]"],
-  ["5/12/25","Nuestra primera cita","[EDITAR: Cuenta aquí cómo fue.]"],
+  ["20 de agosto de 2025","El principio de todo","Un día cualquiera en foto, cuando Berna nos presentó."],
+  ["5/12/25","Nuestra primera cita","Al principio creí que sería un plan cualquiera. Todavía me acuerdo de que no me dejabas pagar nada, no querías, pero no te quedó de otra porque solo se podía pagar con tarjeta y tú no tenías. Llegamos a la plaza con tiempo de sobra, yo sin saber qué pasaría ni cómo sería, y al final ni terminamos de ver del todo la peli, jajaja."],
   ["","Uno de nuestros días favoritos","Cuando nos saltamos todo un día de clases para ir a explorar el centro."],
   ["","Un recuerdo inolvidable reciente","Cuando nos quedamos en la biblio a “estudiar” para tus exámenes."],
   ["Diciembre 2026","Aquí y ahora","Y todavía nos faltan muchísimos capítulos más por escribir juntos."]],
- pistas:["[EDITAR: Ropa cómoda y chamarra calientita]","[EDITAR: Tarde-noche, alrededor de las 5:00 PM]","[EDITAR: Luces]"] // Día 20: vestimenta, horario, palabra clave
+ pistas:["Algo lindo y tenis cómodos para caminar un buen rato.","Mañana / mediodía, alrededor de las 11:00 AM.","Constelaciones."] // Día 20: vestimenta, horario, palabra clave
 };
 const V={2:["#ADV-002","Vale por Café y Postre sin Prisas","Válido por una cita en tu cafetería favorita (o chocolate caliente de invierno) con tu postre preferido incluido.","Regla oficial: celulares boca abajo durante al menos una hora. Hoy el frío se combate con café, algo dulce y cero pendientes."],
-6:["#ADV-006","Vale por Cena o Postre Hecho por Mí","","Incluye ingredientes, preparación hecha con cariño y cero prisas. Tú solo llegas, te sientas y disfrutas."],
+6:["#ADV-006","Vale por Cena o Postre Hecho por Mí","","Incluye el término de cocción que tú pidas, bebida a elegir y un postre sorpresa del chef. Tú solo llegas, te sientas y disfrutas."],
 9:["#ADV-009","Vale por Tarde de Juegos / Arcade","Válido por una tarde de maquinitas, videojuegos o juegos de mesa. Modo competitivo activado.","Quien pierda la ronda final invita los snacks de la siguiente salida (aunque igual te voy a dejar ganar… tal vez)."],
 13:["#ADV-013","Vale por Mini Sesión de Fotos","Una caminata de tarde con buena luz, mi cámara lista y toda la paciencia del mundo para sacarte tus fotos favoritas.","Incluye edición estilo revista o polaroid de las fotos que tú elijas. Mi modelo favorita, luz de atardecer y cero prisa."],
 16:["#ADV-016","Vale por Maratón de Películas Navideñas (o Rom-Coms)","Incluye cobijas, palomitas caseras, snacks y tú tienes el control remoto con derecho de veto absoluto.","Contrato firmado: prometo formalmente no quejarme de la película que elijas y no quedarme dormido a la mitad."],
 19:["#ADV-VIP-019","Vale Salvavidas — Comodín Eterno","Rómpase en caso de estrés, cansancio, mal día o ganas urgentes de un abrazo. Incluye a elegir: abrazo largo sin soltar, masaje de hombros, ayudarte con algún pendiente o escaparnos por helado/algo rico sin hablar de problemas.","Sin fecha de caducidad. Prioridad máxima sobre cualquier otro plan."],
-20:["#ADV-020","Cita Misteriosa de Invierno","No te puedo decir todavía a dónde vamos, pero el itinerario ya está planeado al 100% por mí. Solo tienes derecho a estas 3 pistas:","Confía en el itinerario: solo preocúpate por llevar chamarra y ganas de pasarla bien."]};
+20:["#ADV-020","Cita Misteriosa","No te puedo decir todavía a dónde vamos, pero el itinerario ya está planeado al 100% por mí para cuando elijas canjearlo. Solo tienes derecho a estas 3 pistas:","Sin fecha límite para canjearlo. Tú solo preocúpate por llevar buena actitud y ganas de explorar."]};
 const TXT={
 7:["Acoplamiento de marea","Dato rápido del universo: en astronomía existe un fenómeno llamado acoplamiento de marea, que ocurre cuando un cuerpo celeste termina girando siempre mirando hacia el mismo punto. No sé si sea física, gravedad o pura suerte, pero desde que te conozco, mi día siempre encuentra la forma de terminar girando hacia ti."],
 14:["Un domingo cualquiera en el futuro","Es un domingo frío, sin alarmas y sin pendientes urgentes. Afuera todavía está nublado, adentro huele a café recién hecho y suena de fondo alguna canción que pusiste tú. Nos estamos peleando medio en broma por qué vamos a desayunar o qué película ver, aunque los dos sabemos que vas a ganar tú. No hay prisa por ir a ningún lado. No sé exactamente dónde vamos a estar en unos años ni qué tanto habrá cambiado, pero cada vez que imagino un buen domingo, estás tú ahí."],
@@ -107,7 +110,7 @@ M.onclick=e=>{if(e.target==M)cerrar()};
 function go(n){if(!ok(n)){const d=diff(n);modal(`<h2>Todavía no</h2><p>${NO[Math.random()*8|0].replace(/\[X\]/g,d).replace('[N]',n)}</p>`);return}
 if(!isO(n)){S.o.push(n);save();build()}show(n)}
 function burst(e='✦'){for(let i=0;i<30;i++){const s=document.createElement('span');s.className='sp';s.textContent=['✦','✨','🎉','💛'][i%4];s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*30}vh;font-size:${14+Math.random()*16}px;animation-delay:${Math.random()*.4}s;color:#D5AC53`;document.body.append(s);setTimeout(()=>s.remove(),2000)}}
-function vale(n){const v=V[n],r=S.r[n],d=n==6?`Tu pedido: <b>${S.menu}</b>`:v[2],pk=n==20?`<ul>${['Vestimenta','Horario','Palabra clave'].map((l,i)=>`<li><b>${l}:</b> ${EDIT.pistas[i]}</li>`).join('')}</ul>`:'';
+function vale(n){const v=V[n],r=S.r[n],d=n==6?`Tu pedido: <b>${S.menu}</b><br>${(EDIT.menu.find(x=>x[0]==S.menu)||[])[1]||''}`:v[2],pk=n==20?`<ul>${['Código de vestimenta','Horario aproximado','Palabra clave'].map((l,i)=>`<li><b>${l}:</b> ${EDIT.pistas[i]}</li>`).join('')}</ul>`:'';
 return`<div class="tk ${n==19?'vip':''}"><code>${v[0]}</code>${n==19?' · <b>Sin fecha de caducidad</b>':''}<h2>${v[1]}</h2><p>${d}</p>${pk}<p class="sm">${v[3]}</p>${r?`<div class="stamp">CANJEADO<br><small>${r}</small></div>`:`<button class="btn g" onclick="redeem(${n})">Canjear vale</button>`}</div>`}
 function redeem(n){if(confirm('¿Segura que quieres canjear este vale hoy? Avísame para cumplirlo')){S.r[n]=new Date().toLocaleDateString('es-MX');save();wallet()}}
 function wallet(){let h='<h2>Billetera de Vales</h2>';for(const n in V)h+=vOn(+n)?vale(+n):`<div class="tk sm">🔒 Vale secreto — Se desbloquea el ${n} de diciembre</div>`;modal(h)}
@@ -119,7 +122,7 @@ if(n==7||n==21)return modal(`${n==7?'<div class="orb"><i></i><u></u></div>':''}<
 if(n==1)return modal(`<h2>Boleto Dorado Oficial</h2><div class="tk vip"><p class="q">Bienvenida a tu calendario de adviento, Majo. Estas son 24 pequeñas excusas para recordarte lo increíble que ha sido compartir mi tiempo contigo.</p><ol><li>Una puerta por día (el sistema detecta trampas, avisada quedas).</li><li>Todos los vales que encuentres se guardan automáticamente en tu Billetera de Vales para que los canjees cuando quieras.</li><li>Lo más importante: disfruta cada sorpresa sin prisa, porque el 24 te espera algo especial.</li></ol></div><button class="btn g" onclick="burst();cerrar()">Acepto las reglas — Empezar diciembre</button>`);
 if(n==3)return modal(`<h2>3 cosas que haces sin darte cuenta y me encantan</h2><p class="sm">Toca cada tarjeta para voltearla. Mis detalles favoritos de ti casi siempre pasan cuando crees que nadie te está viendo.</p>`+FLIP.map((f,i)=>`<div class="fl" onclick="this.classList.toggle('f')"><div><span class="a">Detalle #${i+1}</span><span class="b">${f}</span></div></div>`).join(''));
 if(n==5)return memo();
-if(n==6){const f=()=>modal(`<h2>Chef Privado a Domicilio</h2><p>Hoy tú no cocinas ni lavas trastes. Elige qué quieres que te prepare desde cero y tu elección quedará sellada en tu vale:</p>`+(S.menu?vale(6):EDIT.menu.map((o,i)=>`<button class="btn" style="display:block;width:100%" onclick="window.pk=${i};document.querySelectorAll('.btn').forEach(b=>b.classList.remove('sel'));this.classList.add('sel')">${o}</button>`).join('')+`<button class="btn g" onclick="if(window.pk==null)return;S.menu=EDIT.menu[pk];save();build();show(6)">Confirmar mi pedido</button>`));window.pk=null;return f()}
+if(n==6){const f=()=>modal(`<h2>Chef Privado a Domicilio</h2><p>Hoy tú no cocinas ni lavas trastes. Elige qué quieres que te prepare desde cero y tu elección quedará sellada en tu vale:</p>`+(S.menu?vale(6):EDIT.menu.map((o,i)=>`<button class="btn" onclick="window.pk=${i};document.querySelectorAll('.btn').forEach(b=>b.classList.remove('sel'));this.classList.add('sel')" style="display:block;width:100%;text-align:left"><b>${o[0]}</b><br><span style="font-weight:400;font-size:.8rem">${o[1]}</span></button>`).join('')+`<button class="btn g" onclick="if(window.pk==null)return;S.menu=EDIT.menu[pk][0];save();build();show(6)">Confirmar mi pedido</button>`));window.pk=null;return f()}
 if(n==8)return modal(`<h2>Detrás de cámaras</h2><div class="pol" id="pl"><div>${EDIT.foto?`<img src="${EDIT.foto}">`:'[EDITAR: foto]'}</div><p class="q" style="border:0">Lo que la cámara captó…</p></div><p id="pn" class="q" style="display:none">${EDIT.notaFoto}</p><button class="btn g" onclick="pl.style.display='none';pn.style.display='block';this.remove()">Ver qué estaba pensando justo antes del clic</button>`);
 if(n==11){let l=-1;return modal(`<h2>Botón de Cumplidos de Emergencia</h2><p class="sm">Presiona cada vez que el día se ponga pesado o se te olvide lo increíble que eres.</p><p class="q" id="cp" style="min-height:90px"></p><button class="btn g" id="cb">Dame un cumplido</button>`),$('#cb').onclick=()=>{let i;do i=Math.random()*10|0;while(i==l);l=i;$('#cp').textContent=CUM[i]}}
 if(n==12){let i=0;return modal(`<h2>10 cosas que me encantan de ti</h2><div id="ls"></div><button class="btn g" id="nx">Siguiente</button><button class="btn" id="all" style="display:none">Ver todas</button>`),$('#nx').onclick=()=>{$('#ls').innerHTML+=`<p class="q">${i+1}. ${DIEZ[i]}</p>`;if(++i>9){$('#nx').remove();$('#all').remove()}else if(i==1)$('#all').style.display='inline-block'},$('#all').onclick=()=>{$('#ls').innerHTML=DIEZ.map((t,k)=>`<p class="q">${k+1}. ${t}</p>`).join('');$('#nx').remove();$('#all').remove()},$('#nx').click()}
@@ -134,11 +137,11 @@ modal(`<h2>Mini Memorama de Ustedes</h2><p class="sm">Encuentra las dos mitades 
 document.querySelectorAll('#mm button').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('s')||b.classList.contains('m'))return;b.classList.add('s');if(!a){a=b;return}mv++;$('#mv').textContent=mv;if(D[a.dataset.i][0]==D[b.dataset.i][0]){const k=D[a.dataset.i][0];a.className='gone';b.className='gone';$('#gl').insertAdjacentHTML('beforeend',`<div class="full" style="background-image:var(--p${k})"></div>`);a=null;if(++done==6){burst();$('#mm').style.display='none';$('#wn').style.display='block'}}else{lock=1;setTimeout(()=>{a.classList.remove('s');b.classList.remove('s');a=null;lock=0},800)}})}
 function scratch(){modal(`<h2>Una Promesa para el 2027</h2><p>Raspa la tarjeta para revelar tu primera promesa oficial del 2027.</p><div class="sc">Promesa válida para el 2027: más tardes sin prisas, nuevas fotos que valga la pena guardar, al menos una aventura completamente nueva juntos y seguir eligiéndote en cada mes que venga.<canvas id="cv" width="300" height="150"></canvas></div>`);const c=$('#cv'),x=c.getContext('2d');if(S.sc){c.remove();return}
 x.fillStyle='#D5AC53';x.fillRect(0,0,300,150);x.fillStyle='#061923';x.font='italic 20px serif';x.textAlign='center';x.fillText('Raspa aquí ✦',150,82);x.globalCompositeOperation='destination-out';let d=0,k=0;
-const mv=e=>{if(!d)return;const r=c.getBoundingClientRect();x.beginPath();x.arc((e.clientX-r.left)*300/r.width,(e.clientY-r.top)*150/r.height,16,0,7);x.fill();if(++k%8==0){const p=x.getImageData(0,0,300,150).data;let t=0;for(let i=3;i<p.length;i+=64)if(!p[i])t++;if(t/(p.length/64)>.55){S.sc=1;save();c.style.opacity=0;setTimeout(()=>c.remove(),1000)}}};
+const mv=e=>{if(!d)return;const r=c.getBoundingClientRect();x.beginPath();x.arc((e.clientX-r.left)*300/r.width,(e.clientY-r.top)*150/r.height,16,0,7);x.fill();if(++k%8==0){const p=x.getImageData(0,0,300,150).data;let t=0;for(let i=3;i<p.length;i+=64)if(!p[i])t++;if(t/(p.length/64)>.8){S.sc=1;save();c.style.opacity=0;setTimeout(()=>c.remove(),1000)}}};
 c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);mv(e)};c.onpointermove=mv;c.onpointerup=()=>d=0}
-async function final(){modal(`<div class="mono" id="tw"></div><div id="ar" style="display:none"><div id="ascii-heart-container"><canvas id="hc"></canvas></div></div><div id="lt" style="display:none;transition:opacity 2s;opacity:0"><h2>¡Feliz Navidad, Majo!</h2><p>Si llegaste hasta aquí significa que abriste las 24 puertas y encendiste todo este cielo conmigo. Quería regalarte algo que no se quedara solo en un día, sino que te recordara durante todo diciembre lo mucho que significas para mí.</p><p>Gracias por tu risa, por tu paciencia, por cada plática larga, por acompañarme en mis locuras y por hacer que este año fuera infinitamente mejor solo por tenerte en él. No importa cuántas líneas de código o palabras escriba, siempre se van a quedar cortas comparadas con lo feliz que me haces.</p><p>Gracias por ser la mejor parte de mis 365 días. Te quiero muchísimo.</p><p><i>— Con todo el amor, Tu nerd favorito</i></p><button class="btn g" onclick="S.mem=1;save();this.outerHTML='<p class=q>Todas tus puertas, cartas y tu Billetera de Vales quedarán guardadas aquí para cuando quieras volver a verlas</p>'">Guardar calendario en mi colección (Activar Modo Recuerdo)</button></div>`,'dk full');
+async function final(){modal(`<div class="mono" id="tw"></div><div id="ar" style="display:none"><div id="ascii-heart-container"><canvas id="hc"></canvas></div><div id="rosas" style="display:none;margin-top:14px"><canvas id="rc"></canvas></div></div><div id="lt" style="display:none;transition:opacity 2s;opacity:0"><h2>¡Feliz Navidad, Majo!</h2><p>Si llegaste hasta aquí significa que abriste las 24 puertas y encendiste todo este cielo conmigo. Quería regalarte algo que no se quedara solo en un día, sino que te recordara durante todo diciembre lo mucho que significas para mí.</p><p>Gracias por tu risa, por tu paciencia, por cada plática larga, por acompañarme en mis locuras y por hacer que este año fuera infinitamente mejor solo por tenerte en él. No importa cuántas líneas de código o palabras escriba, siempre se van a quedar cortas comparadas con lo feliz que me haces.</p><p>Gracias por ser la mejor parte de mis 365 días. Te quiero muchísimo.</p><p><i>— Con todo el amor, Tu nerd favorito</i></p><button class="btn g" onclick="S.mem=1;save();this.outerHTML='<p class=q>Todas tus puertas, cartas y tu Billetera de Vales quedarán guardadas aquí para cuando quieras volver a verlas</p>'">Guardar calendario en mi colección (Activar Modo Recuerdo)</button></div>`,'dk full');
 const t=$('#tw'),s=['> Iniciando secuencia final...','> Compilando regalo del 24 de diciembre para Majo...','> Listo.'].join('\n');for(const ch of s){t.textContent+=ch;await new Promise(r=>setTimeout(r,35))}
-await new Promise(r=>setTimeout(r,500));if(!$('#tw'))return;$('#ar').style.display='block';loveHeart($('#hc'),()=>{if(!$('#lt'))return;$('#lt').style.display='block';setTimeout(()=>$('#lt')&&($('#lt').style.opacity=1),50)})}
+await new Promise(r=>setTimeout(r,500));if(!$('#tw'))return;$('#ar').style.display='block';loveHeart($('#hc'),()=>{if(!$('#rosas'))return;$('#rosas').style.display='block';roseBouquet($('#rc'));setTimeout(()=>{if(!$('#lt'))return;$('#lt').style.display='block';setTimeout(()=>$('#lt')&&($('#lt').style.opacity=1),50)},3500)})}
 // ===== DÍA 24: corazón de frases (port de love.py a canvas) =====
 function loveHeart(cv,done){
 const SC=21,OY=20,DUR=10000,ANIM=672,LIFT=34,GAP=7,SZ=[9,10,11,12],BG=[6/255,2/255,8/255],FL=[1,.78,.78],ctx=cv.getContext("2d"),rng=Math.random,
@@ -177,6 +180,848 @@ if(all&&!fin){fin=1;done()}
 if(fin&&now>nxs){ord[rng()*N|0].sh=now+260;nxs=now+140}
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)}
+// ===== DÍA 24: ramo de rosas ASCII (archivo propio) =====
+function roseBouquet(cv){
+  'use strict';
+
+  // ================= CONFIGURACIÓN PRINCIPAL =================
+  const COLS = 148;
+  const ROWS = 104;
+  const FS = 9.5;
+  const CH = 10.2;
+  const DURATION = 22.0;      // Ciclo completo en segundos
+  const N_ROSES = 19;         // 1 centro + 6 anillo interior + 12 exterior
+  const BLOOM_STEPS = 24;     // Estados cacheados de apertura 3D
+  const MSG = 'FOR YOU <3';
+  const RAMP = ' .,:;-~=+*o#%@';
+  const FALL_POSES = ['(', ')', '/', '\\', '~', '*'];
+
+  
+  const cx = cv.getContext('2d', { alpha: false });
+  const FONT = `${FS}px "Menlo", "Consolas", "Courier New", monospace`;
+  const MSG_FONT = `600 ${Math.round(FS * 1.45)}px "Menlo", "Consolas", "Courier New", monospace`;
+
+  cx.font = FONT;
+  const CW = cx.measureText('M').width;
+  const CSS_W = Math.round(COLS * CW);
+  const CSS_H = Math.round(ROWS * CH);
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  cv.width = Math.round(CSS_W * DPR);
+  cv.height = Math.round(CSS_H * DPR);
+  cv.style.aspectRatio = `${CSS_W} / ${CSS_H}`;
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  // ================= UTILIDADES MATEMÁTICAS =================
+  const TAU = Math.PI * 2;
+  const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  const smooth = (x) => { const t = clamp(x); return t * t * (3 - 2 * t); };
+  const easeOut3 = (x) => { const t = 1 - clamp(x); return 1 - t * t * t; };
+
+  function makeRng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+  const rng = makeRng(202612);
+
+  function norm3(x, y, z) {
+    const l = Math.hypot(x, y, z) || 1;
+    return [x / l, y / l, z / l];
+  }
+  function cross3(a, b) {
+    return [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
+  }
+
+  const ROSE_PALS = [
+    [[54, 4, 14],  [196, 20, 36], [255, 118, 128]], // Carmesí clásico
+    [[46, 4, 18],  [172, 16, 44], [248, 96, 132]],  // Rubí aterciopelado
+    [[64, 8, 12],  [212, 32, 42], [255, 138, 126]], // Rojo escarlata
+    [[54, 6, 22],  [184, 26, 60], [252, 132, 160]]  // Borgoña rosado
+  ];
+  const GREEN_PAL = [[14, 52, 22], [38, 140, 62], [122, 224, 124]];
+  const GOLD_PAL  = [[112, 70, 14], [220, 164, 42], [255, 230, 132]];
+
+  function samplePal(pal, l) {
+    const t = clamp(l);
+    if (t < 0.5) {
+      const k = t * 2;
+      return [
+        pal[0][0] + (pal[1][0] - pal[0][0]) * k,
+        pal[0][1] + (pal[1][1] - pal[0][1]) * k,
+        pal[0][2] + (pal[1][2] - pal[0][2]) * k
+      ];
+    }
+    const k = (t - 0.5) * 2;
+    return [
+      pal[1][0] + (pal[2][0] - pal[1][0]) * k,
+      pal[1][1] + (pal[2][1] - pal[1][1]) * k,
+      pal[1][2] + (pal[2][2] - pal[1][2]) * k
+    ];
+  }
+
+  // ================= POSICIÓN DE LAS 19 ROSAS =================
+  const WAIST_Y = -0.82;
+  const BOTTOM_Y = -1.62;
+  const ROSES = [];
+
+  function buildRoseLayout() {
+    const specs = [];
+    // 1 rosa central
+    specs.push({ x: 0.0, y: 0.78, z: 0.10, r: 0.39, ring: 0 });
+    // 6 rosas anillo interior
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * TAU + 0.28;
+      const rad = 0.42 + (rng() - 0.5) * 0.04;
+      const x = Math.sin(a) * rad;
+      const z = Math.cos(a) * rad * 0.92 + 0.06;
+      const y = 0.62 - Math.cos(a) * 0.07 + (rng() - 0.5) * 0.04;
+      specs.push({ x, y, z, r: 0.36 + rng() * 0.03, ring: 1 });
+    }
+    // 12 rosas anillo exterior
+    for (let k = 0; k < 12; k++) {
+      const a = (k / 12) * TAU + 0.12;
+      const rad = 0.79 + (rng() - 0.5) * 0.05;
+      const x = Math.sin(a) * rad;
+      const z = Math.cos(a) * rad * 0.88 + 0.04;
+      const y = 0.36 - Math.cos(a) * 0.12 + (rng() - 0.5) * 0.06;
+      specs.push({ x, y, z, r: 0.33 + rng() * 0.035, ring: 2 });
+    }
+
+    specs.forEach((sp, i) => {
+      const dir = norm3(sp.x * 0.80, 0.88 + (2 - sp.ring) * 0.18, sp.z * 0.85 + 0.28);
+      const ref = Math.abs(dir[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
+      const u = norm3(...cross3(dir, ref));
+      const w = norm3(...cross3(u, dir));
+      const spin = rng() * TAU;
+      const cs = Math.cos(spin), sn = Math.sin(spin);
+      const ux = u[0] * cs + w[0] * sn, uy = u[1] * cs + w[1] * sn, uz = u[2] * cs + w[2] * sn;
+      const wx = -u[0] * sn + w[0] * cs, wy = -u[1] * sn + w[1] * cs, wz = -u[2] * sn + w[2] * cs;
+
+      // Apertura escalonada entre t = 4.6s y t = 12.6s (igual que el video)
+      const bloomStart = 4.6 + (sp.ring * 1.45) + (i % 6) * 0.42 + rng() * 0.45;
+      const openDur = 2.4;
+      ROSES.push({
+        pos: [sp.x, sp.y, sp.z],
+        dir,
+        u: [ux, uy, uz],
+        w: [wx, wy, wz],
+        r: sp.r,
+        pal: ROSE_PALS[i % ROSE_PALS.length],
+        stemArrive: 2.25 + sp.ring * 0.22 + rng() * 0.28,
+        openStart: bloomStart,
+        openDur,
+        popTime: bloomStart + openDur * 0.85
+      });
+    });
+  }
+  buildRoseLayout();
+
+  // ================= GEOMETRÍA 3D DE PÉTALOS (ESPIRAL) =================
+  const ROSE_CACHE = [];
+
+  function roseSurfacePoint(angle, along, open) {
+    const spread = 1.4 + 4.2 * open;
+    const openScale = 0.26 + 0.74 * smooth(open);
+    const lean = (Math.PI * 0.5) * Math.exp(-angle / (spread * Math.PI)) * openScale;
+    const modVal = (((3.6 * angle) % TAU) + TAU) % TAU / Math.PI;
+    const t1 = 1.25 * (1 - modVal) * (1 - modVal) - 0.25;
+    const width = 1 - 0.5 * t1 * t1;
+    const sL = Math.sin(lean), cL = Math.cos(lean);
+    const cup = 1.9519 * along * along * Math.pow(1.27689 * along - 1, 2) * sL;
+    const rad = width * (along * sL + cup * cL);
+    const y = width * (along * cL - cup * sL);
+
+    const wrap = smooth(open / 0.72);
+    const xzScale = 0.56 + 0.44 * wrap;
+    const yScale = 0.66 + 0.34 * wrap;
+
+    return [
+      rad * Math.sin(angle) * 0.88 * xzScale,
+      (y * 0.85 + 0.16) * yScale,
+      rad * Math.cos(angle) * 0.88 * xzScale
+    ];
+  }
+
+  function buildRoseCache() {
+    const N_ANG = 126;
+    const N_ALONG = 6;
+    const MAX_ANGLE = 5.1 * TAU;
+    const MIN_ANGLE = 0.65;
+    const da = 0.015;
+    const dv = 0.015;
+
+    for (let s = 0; s <= BLOOM_STEPS; s++) {
+      const open = s / BLOOM_STEPS;
+      const pts = [];
+
+      // Pétalos en espiral
+      for (let i = 0; i < N_ANG; i++) {
+        const u = Math.pow(i / (N_ANG - 1), 1.18);
+        const angle = MIN_ANGLE + u * (MAX_ANGLE - MIN_ANGLE);
+        for (let j = 0; j < N_ALONG; j++) {
+          const along = 0.16 + (j / (N_ALONG - 1)) * 0.84;
+          const p0 = roseSurfacePoint(angle, along, open);
+          const pa = roseSurfacePoint(angle + da, along, open);
+          const pv = roseSurfacePoint(angle, along + dv, open);
+          const n = norm3(...cross3(
+            [pa[0] - p0[0], pa[1] - p0[1], pa[2] - p0[2]],
+            [pv[0] - p0[0], pv[1] - p0[1], pv[2] - p0[2]]
+          ));
+          const ao = 0.24 + 0.76 * (0.36 * (1 - u) + 0.64 * along);
+          pts.push(p0[0], p0[1], p0[2], n[0], n[1], n[2], ao, 0);
+        }
+      }
+
+      // 5 sépalos verdes bajo cada flor
+      const reach = 0.34 + 0.12 * open;
+      const droop = 0.10 + 0.16 * open;
+      for (let k = 0; k < 5; k++) {
+        const a = (k / 5) * TAU + 0.3;
+        const sa = Math.sin(a), ca = Math.cos(a);
+        for (let m = 0; m < 8; m++) {
+          const u = (m + 1) / 8;
+          const half = 0.075 * Math.sin(Math.PI * Math.min(1, u * 1.35));
+          const rCurve = reach * (1.25 * u - 0.25 * u * u);
+          const yCurve = 0.08 - droop * u * u + 0.05 * Math.sin(Math.PI * u);
+          for (let side = -1; side <= 1; side += 2) {
+            const ox = rCurve * sa + side * half * ca;
+            const oz = rCurve * ca - side * half * sa;
+            pts.push(ox, yCurve, oz, sa * 0.5, -0.7, ca * 0.5, 0.55 + 0.3 * u, 1);
+          }
+        }
+      }
+
+      ROSE_CACHE.push(new Float32Array(pts));
+    }
+  }
+  buildRoseCache();
+
+  // ================= GEOMETRÍA ESTÁTICA DEL RAMO =================
+  // [x, y, z, nx, ny, nz, appearTime, type, aux]
+  // type: 1=tallo, 2=follaje, 3=papel cuerpo, 4=papel borde, 5=listón dorado
+  const STATIC_PTS = [];
+  function pushStatic(x, y, z, nx, ny, nz, appear, type, aux = 0.6) {
+    STATIC_PTS.push(x, y, z, nx, ny, nz, appear, type, aux);
+  }
+
+  function addTubeSegment(p0, p1, radius, t0, t1, steps, around, type) {
+    const dx = p1[0] - p0[0], dy = p1[1] - p0[1], dz = p1[2] - p0[2];
+    const dir = norm3(dx, dy, dz);
+    const ref = Math.abs(dir[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+    const u = norm3(...cross3(dir, ref));
+    const v = norm3(...cross3(u, dir));
+
+    for (let i = 0; i <= steps; i++) {
+      const f = i / steps;
+      const cx0 = p0[0] + dx * f;
+      const cy0 = p0[1] + dy * f;
+      const cz0 = p0[2] + dz * f;
+      const appear = t0 + (t1 - t0) * f;
+      for (let j = 0; j < around; j++) {
+        const a = (j / around) * TAU + i * 0.35;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const nx = u[0] * ca + v[0] * sa;
+        const ny = u[1] * ca + v[1] * sa;
+        const nz = u[2] * ca + v[2] * sa;
+        pushStatic(cx0 + nx * radius, cy0 + ny * radius, cz0 + nz * radius, nx, ny, nz, appear, type, 0.55 + 0.25 * f);
+      }
+    }
+  }
+
+  // 1) Tallos inferiores agrupados (crecen desde abajo hacia la cintura: 0.2s -> 1.5s)
+  for (let k = 0; k < 9; k++) {
+    const a = (k / 9) * TAU;
+    const top = [Math.sin(a) * 0.085, WAIST_Y + 0.08, Math.cos(a) * 0.085];
+    const bot = [Math.sin(a) * 0.145, BOTTOM_Y + (rng() - 0.5) * 0.08, Math.cos(a) * 0.145];
+    addTubeSegment(bot, top, 0.018, 0.25 + k * 0.04, 1.50 + k * 0.03, 18, 4, 1);
+  }
+
+  // 2) 19 tallos curvos en abanico desde la cintura hacia cada rosa (1.4s -> 2.7s)
+  ROSES.forEach((R, k) => {
+    const a = (k / N_ROSES) * TAU;
+    const start = [Math.sin(a) * 0.07, WAIST_Y, Math.cos(a) * 0.07];
+    const end = [
+      R.pos[0] - R.dir[0] * 0.06,
+      R.pos[1] - R.dir[1] * 0.06,
+      R.pos[2] - R.dir[2] * 0.06
+    ];
+    const ctrl = [
+      start[0] * 0.55 + end[0] * 0.45,
+      WAIST_Y + (end[1] - WAIST_Y) * 0.42,
+      start[2] * 0.55 + end[2] * 0.45
+    ];
+
+    const steps = 22;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const iu = 1 - u;
+      const px = iu * iu * start[0] + 2 * iu * u * ctrl[0] + u * u * end[0];
+      const py = iu * iu * start[1] + 2 * iu * u * ctrl[1] + u * u * end[1];
+      const pz = iu * iu * start[2] + 2 * iu * u * ctrl[2] + u * u * end[2];
+
+      const tx = 2 * iu * (ctrl[0] - start[0]) + 2 * u * (end[0] - ctrl[0]);
+      const ty = 2 * iu * (ctrl[1] - start[1]) + 2 * u * (end[1] - ctrl[1]);
+      const tz = 2 * iu * (ctrl[2] - start[2]) + 2 * u * (end[2] - ctrl[2]);
+      const tdir = norm3(tx, ty, tz);
+      const ref = Math.abs(tdir[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const bu = norm3(...cross3(tdir, ref));
+      const bv = norm3(...cross3(bu, tdir));
+
+      const appear = 1.40 + (R.stemArrive - 1.40) * u;
+      const rad = 0.015;
+      for (let j = 0; j < 3; j++) {
+        const ang = (j / 3) * TAU + i * 0.6;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const nx = bu[0] * ca + bv[0] * sa;
+        const ny = bu[1] * ca + bv[1] * sa;
+        const nz = bu[2] * ca + bv[2] * sa;
+        pushStatic(px + nx * rad, py + ny * rad, pz + nz * rad, nx, ny, nz, appear, 1, 0.5 + 0.35 * u);
+      }
+    }
+  });
+
+  // 3) Follaje verde interior y 14 hojas sobresalientes (2.4s -> 3.9s)
+  for (let i = 0; i < 18; i++) {
+    const tilt = 0.25 + (i / 17) * 0.95;
+    const count = 26 + Math.floor(Math.sin(tilt) * 28);
+    for (let j = 0; j < count; j++) {
+      const a = (j / count) * TAU + i * 0.31;
+      const r = (0.86 + 0.14 * Math.sin(a * 7 + i)) * Math.sin(tilt);
+      const x = r * Math.sin(a);
+      const z = r * Math.cos(a) * 0.90 + 0.03;
+      const y = 0.02 + 0.56 * Math.cos(tilt) - Math.cos(a) * 0.09;
+      const n = norm3(x, Math.cos(tilt) + 0.4, z);
+      const appear = 2.40 + tilt * 0.85 + rng() * 0.25;
+      pushStatic(x, y, z, n[0], n[1], n[2], appear, 2, 0.38 + 0.42 * (1 - tilt * 0.45));
+    }
+  }
+  for (let k = 0; k < 14; k++) {
+    const a = (k / 14) * TAU + 0.18;
+    const sa = Math.sin(a), ca = Math.cos(a);
+    const baseR = 0.72 + (k % 2) * 0.10;
+    const bx = sa * baseR, bz = ca * baseR * 0.90;
+    const by = 0.18 - ca * 0.13 + (k % 2) * 0.12;
+    const len = 0.44 + (k % 3) * 0.06;
+    const tiltUp = 0.12 - ca * 0.16;
+
+    for (let iu = 0; iu <= 11; iu++) {
+      const u = iu / 11;
+      const halfW = 0.125 * Math.sin(Math.PI * Math.pow(u, 0.78));
+      const archY = Math.sin(Math.PI * u) * 0.06 - u * u * 0.08 + u * tiltUp;
+      for (let iv = -3; iv <= 3; iv++) {
+        const v = iv / 3;
+        const along = u * len;
+        const across = v * halfW;
+        const px = bx + sa * along + ca * across;
+        const pz = bz + ca * along - sa * across;
+        const py = by + archY - Math.abs(v) * 0.02;
+        const n = norm3(sa * 0.3 + ca * v * 0.25, 0.9, ca * 0.3 - sa * v * 0.25);
+        const appear = 2.70 + u * 0.85 + (k % 5) * 0.10;
+        const vein = Math.abs(iv) === 0 ? 0.95 : 0.62 + 0.25 * u;
+        pushStatic(px, py, pz, n[0], n[1], n[2], appear, 2, vein);
+      }
+    }
+  }
+
+  // 4) Papel plisado translúcido con cuello alto atrás y borde ondulado (2.8s -> 4.7s)
+  const P_ANG = 128;
+  const P_V = 26;
+  for (let ia = 0; ia < P_ANG; ia++) {
+    const a = (ia / P_ANG) * TAU;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const topY = 0.42 + 0.72 * (1 - ca) * 0.5 + 0.085 * Math.cos(9 * a);
+    const wrap = (1 + ca) * 0.5; // 0 atrás, 1 adelante
+
+    for (let iv = 0; iv <= P_V; iv++) {
+      const v = iv / P_V;
+      const y = WAIST_Y + v * (topY - WAIST_Y);
+      const flare = 0.18 + (1.07 - 0.10 * ca) * Math.pow(v, 0.75);
+      const pleat = 1 + 0.07 * Math.pow(v, 0.9) * Math.cos(14 * a);
+      const r = flare * pleat;
+      const x = r * sa;
+      const z = r * ca;
+
+      const dPleat = -0.07 * 14 * Math.sin(14 * a) * v;
+      const n = norm3(sa - ca * dPleat * 0.12, -0.25, ca + sa * dPleat * 0.12);
+
+      const isRim = v >= 0.955;
+      const appear = 2.80 + (4.65 - 2.80) * (0.60 * wrap + 0.40 * v);
+      pushStatic(x, y, z, n[0], n[1], n[2], appear, isRim ? 4 : 3, isRim ? 1.0 : (0.55 + 0.35 * v));
+    }
+  }
+
+  // 5) Listón dorado en la cintura: banda, nudo, lazos y colas (3.6s -> 4.7s)
+  for (let i = 0; i < 42; i++) {
+    const a = (i / 42) * TAU;
+    const sa = Math.sin(a), ca = Math.cos(a);
+    for (let j = 0; j < 6; j++) {
+      const v = (j / 5) - 0.5;
+      const r = 0.215 + v * v * 0.04;
+      const y = WAIST_Y + v * 0.14;
+      pushStatic(r * sa, y, r * ca, sa, v * 0.3, ca, 3.60 + (1 - Math.abs(ca)) * 0.35, 5, 0.72);
+    }
+  }
+  for (let i = 0; i < 12; i++) {
+    const phi = (i / 11) * Math.PI;
+    for (let j = 0; j < 14; j++) {
+      const th = (j / 14) * TAU;
+      const sx = Math.sin(phi) * Math.cos(th), sy = Math.cos(phi), sz = Math.sin(phi) * Math.sin(th);
+      pushStatic(sx * 0.085, WAIST_Y + sy * 0.08, 0.245 + sz * 0.075, sx, sy, sz, 3.80, 5, 0.92);
+    }
+  }
+  for (const side of [-1, 1]) {
+    for (let i = 0; i <= 34; i++) {
+      const u = (i / 34) * TAU;
+      const loopX = side * (0.06 + 0.42 * Math.pow(Math.sin(u * 0.5), 1.35));
+      const loopY = WAIST_Y + 0.04 + 0.17 * Math.sin(u) + 0.04 * Math.sin(u * 0.5);
+      const loopZ = 0.23 + 0.10 * Math.sin(u * 0.5) - 0.05 * Math.cos(u);
+      for (let w = -2; w <= 2; w++) {
+        const bw = (w / 2) * 0.055;
+        const n = norm3(side * 0.35, Math.cos(u) * 0.65 + 0.2, 0.72);
+        pushStatic(loopX, loopY + bw * 0.4, loopZ + bw, n[0], n[1], n[2], 3.90 + Math.abs(Math.sin(u * 0.5)) * 0.55, 5, 0.78 + 0.2 * Math.sin(u * 0.5));
+      }
+    }
+    for (let i = 0; i <= 26; i++) {
+      const u = i / 26;
+      const tx = side * (0.04 + 0.22 * Math.pow(u, 1.15) + 0.03 * Math.sin(u * 5));
+      const ty = WAIST_Y - 0.05 - u * 0.64;
+      const tz = 0.24 + 0.03 * Math.sin(u * 4);
+      for (let w = -2; w <= 2; w++) {
+        const bw = (w / 2) * (0.042 + 0.015 * u);
+        const n = norm3(side * 0.25 + w * 0.1, 0.15, 0.94);
+        pushStatic(tx + bw, ty, tz, n[0], n[1], n[2], 4.00 + u * 0.65, 5, 0.72 + 0.22 * (1 - u * 0.3));
+      }
+    }
+  }
+
+  const STATIC_ARR = new Float32Array(STATIC_PTS);
+
+  // ================= ESTRELLAS, DESTELLOS Y PÉTALOS =================
+  const STARS = Array.from({ length: 420 }, () => ({
+    x: rng() * COLS,
+    y: rng() * ROWS,
+    phase: rng() * TAU,
+    speed: 0.75 + rng() * 1.9,
+    driftX: (rng() - 0.5) * 0.9,
+    driftY: (rng() - 0.5) * 0.7,
+    bright: 0.35 + rng() * 0.65
+  }));
+
+  const FLARES = [
+    { c: 15,  r: 13, phase: 0.4, speed: 0.72 },
+    { c: 131, r: 16, phase: 2.1, speed: 0.64 },
+    { c: 12,  r: 52, phase: 3.7, speed: 0.76 },
+    { c: 136, r: 58, phase: 1.3, speed: 0.68 },
+    { c: 22,  r: 86, phase: 4.8, speed: 0.70 },
+    { c: 126, r: 84, phase: 5.5, speed: 0.65 }
+  ];
+
+  // Ráfagas de chispas doradas y blancas al terminar de abrir cada rosa
+  const POPS = ROSES.map((R) => {
+    const sparks = [];
+    for (let i = 0; i < 14; i++) {
+      const a = rng() * TAU;
+      const up = 0.4 + rng() * 0.8;
+      const sp = 0.45 + rng() * 0.55;
+      sparks.push({
+        vx: Math.cos(a) * sp,
+        vy: up * sp,
+        vz: Math.sin(a) * sp,
+        gold: rng() > 0.35,
+        size: rng()
+      });
+    }
+    return { rose: R, sparks };
+  });
+
+  // Pétalos cayendo y girando suavemente
+  const FALL_COUNT = 18;
+  const FALL_PERIOD = 5.2;
+  const FALL_START = 13.8;
+  const FALLING = Array.from({ length: FALL_COUNT }, (_, i) => ({
+    roseIdx: i % N_ROSES,
+    offsetA: rng() * TAU,
+    swayAmp: 0.20 + rng() * 0.24,
+    swayFreq: 1.8 + rng() * 1.6,
+    fallSpeed: 0.38 + rng() * 0.16,
+    spinSpeed: 2.5 + rng() * 2.5,
+    phase: rng() * TAU,
+    delay: (i / FALL_COUNT) * FALL_PERIOD,
+    pal: ROSE_PALS[i % ROSE_PALS.length]
+  }));
+
+  // ================= BUFFERS 3D =================
+  const N_CELLS = COLS * ROWS;
+  const zBuf = new Float32Array(N_CELLS);
+  const chBuf = new Uint8Array(N_CELLS);
+  const rBuf = new Uint8Array(N_CELLS);
+  const gBuf = new Uint8Array(N_CELLS);
+  const bBuf = new Uint8Array(N_CELLS);
+
+  const L_DIR = norm3(-0.32, 0.74, 0.59);
+  const ASPECT = CH / CW;
+  const CAM_Z = 5.35;
+  const FOCAL = 148;
+  const TARGET_Y = -0.14;
+
+  function renderScene(t) {
+    zBuf.fill(1e9);
+    chBuf.fill(0);
+
+    // Balanceo suave continuo en 3D
+    const yaw = 0.26 * Math.sin(t * 0.45);
+    const pitch = 0.24 + 0.04 * Math.sin(t * 0.33);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+    function plotPoint(wx, wy, wz, nx, ny, nz, cr, cg, cb, lum, translucent) {
+      const y0 = wy - TARGET_Y;
+      const x1 = wx * cy + wz * sy;
+      const z1 = -wx * sy + wz * cy;
+      const y2 = y0 * cp - z1 * sp;
+      const z2 = y0 * sp + z1 * cp;
+
+      const depth = CAM_Z - z2;
+      if (depth <= 0.6) return;
+
+      const scale = FOCAL / depth;
+      const col = Math.round(COLS * 0.5 + x1 * scale * ASPECT);
+      const row = Math.round(ROWS * 0.49 - y2 * scale);
+      if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
+
+      const idx = row * COLS + col;
+      const existingZ = zBuf[idx];
+
+      const nx1 = nx * cy + nz * sy;
+      const nz1 = -nx * sy + nz * cy;
+      const ny2 = ny * cp - nz1 * sp;
+      const nz2 = ny * sp + nz1 * cp;
+
+      const dot = nx1 * L_DIR[0] + ny2 * L_DIR[1] + nz2 * L_DIR[2];
+      const light = clamp((0.24 + 0.76 * Math.max(0, dot) + 0.16 * Math.max(0, -dot)) * lum);
+      const charIdx = Math.max(1, Math.min(RAMP.length - 1, Math.floor(light * (RAMP.length - 1)) + 1));
+
+      if (!translucent) {
+        if (depth >= existingZ) return;
+        zBuf[idx] = depth;
+        chBuf[idx] = charIdx;
+        rBuf[idx] = clamp(cr, 0, 255);
+        gBuf[idx] = clamp(cg, 0, 255);
+        bBuf[idx] = clamp(cb, 0, 255);
+      } else {
+        if (existingZ > 1e8) {
+          zBuf[idx] = depth;
+          chBuf[idx] = Math.max(1, Math.min(6, charIdx));
+          rBuf[idx] = cr; gBuf[idx] = cg; bBuf[idx] = cb;
+        } else if (depth < existingZ) {
+          if (((col * 37 + row * 73) & 7) < 3) {
+            rBuf[idx] = (rBuf[idx] * 0.55 + cr * 0.45) | 0;
+            gBuf[idx] = (gBuf[idx] * 0.55 + cg * 0.45) | 0;
+            bBuf[idx] = (bBuf[idx] * 0.55 + cb * 0.45) | 0;
+          }
+        }
+      }
+    }
+
+    // 1) Tallos, follaje y listón dorado
+    const len = STATIC_ARR.length;
+    for (let i = 0; i < len; i += 9) {
+      const type = STATIC_ARR[i + 7];
+      if (type === 3 || type === 4) continue;
+      const appear = STATIC_ARR[i + 6];
+      if (t < appear) continue;
+      const growA = smooth((t - appear) / 0.35);
+
+      const wx = STATIC_ARR[i], wy = STATIC_ARR[i + 1], wz = STATIC_ARR[i + 2];
+      const nx = STATIC_ARR[i + 3], ny = STATIC_ARR[i + 4], nz = STATIC_ARR[i + 5];
+      const aux = STATIC_ARR[i + 8];
+
+      const nx1 = nx * cy + nz * sy, nz1 = -nx * sy + nz * cy;
+      const ny2 = ny * cp - nz1 * sp, nz2 = ny * sp + nz1 * cp;
+      const ndl = clamp(0.28 + 0.72 * Math.max(0, nx1 * L_DIR[0] + ny2 * L_DIR[1] + nz2 * L_DIR[2]));
+      const shade = clamp(ndl * aux * 1.15);
+
+      const col3 = type === 5 ? samplePal(GOLD_PAL, shade) : samplePal(GREEN_PAL, shade);
+      plotPoint(wx, wy, wz, nx, ny, nz, col3[0] * growA, col3[1] * growA, col3[2] * growA, shade * growA, false);
+    }
+
+    // 2) 19 rosas 3D (capullo -> apertura completa)
+    for (let rIdx = 0; rIdx < N_ROSES; rIdx++) {
+      const R = ROSES[rIdx];
+      if (t < R.stemArrive - 0.12) continue;
+
+      const budGrow = easeOut3((t - (R.stemArrive - 0.12)) / 0.55);
+      const open = smooth((t - R.openStart) / R.openDur);
+      const stepIdx = Math.round(open * BLOOM_STEPS);
+      const mesh = ROSE_CACHE[stepIdx];
+      const rad = R.r * budGrow;
+
+      const px = R.pos[0], py = R.pos[1], pz = R.pos[2];
+      const ux = R.u[0], uy = R.u[1], uz = R.u[2];
+      const dx = R.dir[0], dy = R.dir[1], dz = R.dir[2];
+      const wx0 = R.w[0], wy0 = R.w[1], wz0 = R.w[2];
+
+      for (let i = 0; i < mesh.length; i += 8) {
+        const lx = mesh[i] * rad;
+        const ly = mesh[i + 1] * rad;
+        const lz = mesh[i + 2] * rad;
+        const lnx = mesh[i + 3], lny = mesh[i + 4], lnz = mesh[i + 5];
+        const ao = mesh[i + 6];
+        const isSepal = mesh[i + 7] === 1;
+
+        const gx = px + lx * ux + ly * dx + lz * wx0;
+        const gy = py + lx * uy + ly * dy + lz * wy0;
+        const gz = pz + lx * uz + ly * dz + lz * wz0;
+
+        const gnx = lnx * ux + lny * dx + lnz * wx0;
+        const gny = lnx * uy + lny * dy + lnz * wy0;
+        const gnz = lnx * uz + lny * dz + lnz * wz0;
+
+        const nx1 = gnx * cy + gnz * sy, nz1 = -gnx * sy + gnz * cy;
+        const ny2 = gny * cp - nz1 * sp, nz2 = gny * sp + nz1 * cp;
+        const dot = nx1 * L_DIR[0] + ny2 * L_DIR[1] + nz2 * L_DIR[2];
+        const lit = clamp((0.25 + 0.75 * Math.max(0, dot) + 0.22 * Math.max(0, -dot)) * ao * 1.18);
+
+        const col3 = samplePal(isSepal ? GREEN_PAL : R.pal, lit);
+        plotPoint(gx, gy, gz, gnx, gny, gnz, col3[0], col3[1], col3[2], lit, false);
+      }
+    }
+
+    // 3) Papel plisado translúcido + borde blanco luminoso
+    for (let i = 0; i < len; i += 9) {
+      const type = STATIC_ARR[i + 7];
+      if (type !== 3 && type !== 4) continue;
+      const appear = STATIC_ARR[i + 6];
+      if (t < appear) continue;
+      const growA = smooth((t - appear) / 0.45);
+
+      const wx = STATIC_ARR[i], wy = STATIC_ARR[i + 1], wz = STATIC_ARR[i + 2];
+      const nx = STATIC_ARR[i + 3], ny = STATIC_ARR[i + 4], nz = STATIC_ARR[i + 5];
+      const aux = STATIC_ARR[i + 8];
+
+      if (type === 4) {
+        const b = 240 * growA;
+        plotPoint(wx, wy, wz, nx, ny, nz, b, b * 1.01, Math.min(255, b * 1.05), 0.94 * growA, false);
+      } else {
+        const b = (118 + 72 * aux) * growA;
+        plotPoint(wx, wy, wz, nx, ny, nz, b * 0.96, b * 0.98, Math.min(255, b * 1.06), 0.42 * aux * growA, true);
+      }
+    }
+
+    return { cy, sy, cp, sp };
+  }
+
+  // ================= BUCLE DE ANIMACIÓN =================
+  let startMs = null;
+
+  // Clic o toque para volver a ver toda la animación desde t = 0
+  cv.addEventListener('click', () => {
+    startMs = performance.now();
+  });
+
+  function drawFrame(nowMs) {
+    if (!cv.isConnected) return;
+    if (startMs === null) startMs = nowMs;
+    const t = ((nowMs - startMs) / 1000) % DURATION;
+
+    const fade = t > DURATION - 2.2
+      ? clamp((DURATION - t) / 2.2)
+      : (t < 0.4 ? t / 0.4 : 1);
+
+    const cam = renderScene(t);
+
+    cx.fillStyle = '#000';
+    cx.fillRect(0, 0, CSS_W, CSS_H);
+    cx.font = FONT;
+    cx.textBaseline = 'top';
+
+    const msgRow = ROWS - 5;
+    const msgActive = t >= 12.6;
+
+    // 1) Estrellas de fondo
+    for (let i = 0; i < STARS.length; i++) {
+      const st = STARS[i];
+      const ci = Math.round(st.x + Math.sin(t * 0.45 + st.phase) * st.driftX);
+      const ri = Math.round(st.y + Math.cos(t * 0.35 + st.phase) * st.driftY);
+      if (ci < 0 || ci >= COLS || ri < 0 || ri >= ROWS) continue;
+      if (chBuf[ri * COLS + ci] !== 0) continue;
+      if (msgActive && Math.abs(ri - msgRow) <= 2 && ci > COLS * 0.25 && ci < COLS * 0.75) continue;
+
+      const tw = (Math.sin(t * st.speed + st.phase) * 0.5 + 0.5) * st.bright * fade;
+      if (tw < 0.16) continue;
+      cx.fillStyle = `rgba(225,232,255,${(tw * 0.82).toFixed(2)})`;
+      cx.fillText(tw > 0.78 ? '+' : (tw > 0.45 ? '·' : '.'), ci * CW, ri * CH);
+    }
+
+    // 2) 6 destellos principales en cruz (+ | -)
+    for (let i = 0; i < FLARES.length; i++) {
+      const fl = FLARES[i];
+      const peak = Math.pow(clamp(Math.sin(t * fl.speed + fl.phase) * 0.5 + 0.5), 2.4) * fade;
+      if (peak < 0.12) continue;
+
+      const x0 = fl.c * CW, y0 = fl.r * CH;
+      cx.fillStyle = `rgba(255,255,255,${peak.toFixed(2)})`;
+      cx.fillText(peak > 0.65 ? '+' : '·', x0, y0);
+
+      const rays = Math.floor(1 + peak * 4);
+      for (let k = 1; k <= rays; k++) {
+        const a = (peak * (1 - k / (rays + 1.2))).toFixed(2);
+        cx.fillStyle = `rgba(230,238,255,${a})`;
+        if (fl.r - k >= 0 && chBuf[(fl.r - k) * COLS + fl.c] === 0) cx.fillText('|', x0, (fl.r - k) * CH);
+        if (fl.r + k < ROWS && chBuf[(fl.r + k) * COLS + fl.c] === 0) cx.fillText('|', x0, (fl.r + k) * CH);
+        if (fl.c - k >= 0 && chBuf[fl.r * COLS + (fl.c - k)] === 0) cx.fillText('-', (fl.c - k) * CW, y0);
+        if (fl.c + k < COLS && chBuf[fl.r * COLS + (fl.c + k)] === 0) cx.fillText('-', (fl.c + k) * CW, y0);
+      }
+    }
+
+    // 3) Renderizar el ramo 3D
+    let lastColKey = -1;
+    for (let r = 0; r < ROWS; r++) {
+      const rowOff = r * COLS;
+      const py = r * CH;
+      for (let c = 0; c < COLS; c++) {
+        const idx = rowOff + c;
+        const ci = chBuf[idx];
+        if (ci === 0) continue;
+        const rr = (rBuf[idx] * fade) | 0;
+        const gg = (gBuf[idx] * fade) | 0;
+        const bb = (bBuf[idx] * fade) | 0;
+        if (rr + gg + bb < 10) continue;
+        const colKey = (rr << 16) | (gg << 8) | bb;
+        if (colKey !== lastColKey) {
+          cx.fillStyle = `rgb(${rr},${gg},${bb})`;
+          lastColKey = colKey;
+        }
+        cx.fillText(RAMP[ci], c * CW, py);
+      }
+    }
+
+    function project3D(wx, wy, wz) {
+      const y0 = wy - TARGET_Y;
+      const x1 = wx * cam.cy + wz * cam.sy;
+      const z1 = -wx * cam.sy + wz * cam.cy;
+      const y2 = y0 * cam.cp - z1 * cam.sp;
+      const z2 = y0 * cam.sp + z1 * cam.cp;
+      const depth = CAM_Z - z2;
+      if (depth <= 0.6) return null;
+      const scale = FOCAL / depth;
+      return {
+        col: COLS * 0.5 + x1 * scale * ASPECT,
+        row: ROWS * 0.49 - y2 * scale
+      };
+    }
+
+    // 4) Destellos dorados/blancos al terminar de abrir cada rosa
+    for (let i = 0; i < POPS.length; i++) {
+      const P = POPS[i];
+      const age = t - P.rose.popTime;
+      if (age <= 0 || age >= 1.4) continue;
+      const alpha = Math.pow(1 - age / 1.4, 1.25) * fade;
+      const ox = P.rose.pos[0] + P.rose.dir[0] * 0.14;
+      const oy = P.rose.pos[1] + P.rose.dir[1] * 0.14;
+      const oz = P.rose.pos[2] + P.rose.dir[2] * 0.14;
+
+      for (let j = 0; j < P.sparks.length; j++) {
+        const sp = P.sparks[j];
+        const pr = project3D(
+          ox + sp.vx * age,
+          oy + sp.vy * age - 0.85 * age * age,
+          oz + sp.vz * age
+        );
+        if (!pr || pr.col < 0 || pr.col >= COLS || pr.row < 0 || pr.row >= ROWS) continue;
+        cx.fillStyle = sp.gold
+          ? `rgba(255,216,105,${alpha.toFixed(2)})`
+          : `rgba(255,250,238,${alpha.toFixed(2)})`;
+        const sym = age < 0.38 ? (sp.size > 0.5 ? '*' : '+') : '.';
+        cx.fillText(sym, Math.round(pr.col) * CW, Math.round(pr.row) * CH);
+      }
+    }
+
+    // 5) Pétalos ASCII cayendo con vaivén
+    if (t >= FALL_START) {
+      for (let i = 0; i < FALLING.length; i++) {
+        const fp = FALLING[i];
+        const elapsed = t - FALL_START - fp.delay;
+        if (elapsed < 0) continue;
+        const age = elapsed % FALL_PERIOD;
+        const pFade = smooth(age / 0.35) * smooth((FALL_PERIOD - age) / 0.65) * fade;
+        if (pFade < 0.05) continue;
+
+        const R = ROSES[fp.roseIdx];
+        const wx = R.pos[0] + Math.cos(fp.offsetA) * 0.18 + Math.sin(age * fp.swayFreq + fp.phase) * fp.swayAmp;
+        const wy = R.pos[1] - 0.05 - fp.fallSpeed * age;
+        const wz = R.pos[2] + Math.sin(fp.offsetA) * 0.18 + 0.18 + Math.cos(age * fp.swayFreq * 0.8 + fp.phase) * 0.12;
+
+        const pr = project3D(wx, wy, wz);
+        if (!pr || pr.col < 1 || pr.col >= COLS - 1 || pr.row < 1 || pr.row >= ROWS - 1) continue;
+
+        const pose = FALL_POSES[Math.floor(age * fp.spinSpeed + i) % FALL_POSES.length];
+        const col3 = samplePal(fp.pal, 0.72 + 0.24 * Math.sin(age * 4 + i));
+        cx.fillStyle = `rgba(${col3[0] | 0},${col3[1] | 0},${col3[2] | 0},${pFade.toFixed(2)})`;
+        cx.fillText(pose, Math.round(pr.col) * CW, Math.round(pr.row) * CH);
+      }
+    }
+
+    // 6) Mensaje "FOR YOU <3" con latido doble en "<3"
+    if (msgActive) {
+      const shown = clamp(Math.floor((t - 12.6) * 6.5), 0, MSG.length);
+      if (shown > 0) {
+        cx.save();
+        cx.font = MSG_FONT;
+        cx.textBaseline = 'middle';
+        cx.textAlign = 'center';
+
+        const stepPx = CW * 2.55;
+        const startX = CSS_W * 0.5 - ((MSG.length - 1) * stepPx) * 0.5;
+        const baseY = msgRow * CH + CH * 0.5;
+
+        const beatPhase = (t % 1.15) / 1.15;
+        const beat1 = Math.exp(-Math.pow((beatPhase - 0.12) / 0.055, 2));
+        const beat2 = 0.62 * Math.exp(-Math.pow((beatPhase - 0.30) / 0.065, 2));
+        const beat = clamp(beat1 + beat2);
+
+        for (let i = 0; i < shown; i++) {
+          const ch = MSG[i];
+          if (ch === ' ') continue;
+          const x = startX + i * stepPx;
+          const isHeart = i >= MSG.length - 2;
+
+          if (isHeart) {
+            const rr = Math.round(215 + 40 * beat);
+            const gg = Math.round(32 + 46 * beat);
+            const bb = Math.round(52 + 44 * beat);
+            cx.save();
+            cx.translate(x, baseY);
+            const sc = 1 + 0.12 * beat;
+            cx.scale(sc, sc);
+            cx.shadowColor = `rgba(255,55,85,${(0.78 * beat * fade).toFixed(2)})`;
+            cx.shadowBlur = 10 * beat;
+            cx.fillStyle = `rgba(${rr},${gg},${bb},${(0.96 * fade).toFixed(2)})`;
+            cx.fillText(ch, 0, 0);
+            cx.restore();
+          } else {
+            const shim = (0.78 + 0.22 * Math.sin(t * 4.5 + i * 0.85)) * fade;
+            cx.shadowBlur = 0;
+            cx.fillStyle = `rgba(248,250,255,${shim.toFixed(2)})`;
+            cx.fillText(ch, x, baseY);
+          }
+        }
+        cx.restore();
+      }
+    }
+
+    requestAnimationFrame(drawFrame);
+  }
+
+  requestAnimationFrame(drawFrame);
+}
 // Modo pruebas: ?dev=true o 5 clics en el título
 let ck=0;$('#ttl').onclick=()=>{if(++ck>=5){dev=true;devUI()}setTimeout(()=>ck=0,1500)};
 function devUI(){if($('#rs'))return;const b=document.createElement('button');b.id='rs';b.className='pill';b.style.cssText='position:fixed;top:8px;right:8px;opacity:.6';b.textContent='Reiniciar (dev)';b.onclick=()=>{localStorage.removeItem('adv');location.reload()};document.body.append(b)}
